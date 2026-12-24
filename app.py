@@ -25,7 +25,8 @@ EXEC_DIR = (
 # Persistence is beside app, not in ephemeral PyInstaller _MEIPASS directory
 PORTABLE_BASE = EXEC_DIR
 if getattr(sys, 'frozen', False) and sys.platform == 'darwin' and '.app' in str(EXEC_DIR):
-    PORTABLE_BASE = EXEC_DIR.parents[3]  # sibling of .app bundle when launched from dist/
+    bundle_parent = EXEC_DIR.parents[2]  # folder containing BilisimTerimleri.app
+    PORTABLE_BASE = bundle_parent.parent if bundle_parent.name == 'dist' else bundle_parent
 
 DATA_DIR = pathlib.Path(
     os.environ.get('BILISIM_TERIMLERI_DATA_DIR', str(PORTABLE_BASE / 'UserData'))

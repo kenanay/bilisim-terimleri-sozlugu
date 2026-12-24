@@ -1,0 +1,142 @@
+name: Build & Release Portable Packages
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    name: Run Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run test suite
+        run: python -m unittest discover -s tests -v
+
+  build:
+    name: Build (${{ matrix.label }})
+    needs: test
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            label: Windows-x64
+            add_sep: ';'
+          - os: ubuntu-latest
+            label: Linux-x64
+            add_sep: ':'
+          - os: macos-latest
+            label: macOS-arm64
+            add_sep: ':'
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Tk on Linux
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-tk
+
+      - uses: actions/setup-python@v5
+        if: runner.os != 'Linux'
+        with:
+          python-version: '3.12'
+
+      - name: Install PyInstaller
+        shell: bash
+        run: |
+          if [ "${{ runner.os }}" = "Linux" ]; then
+            python3 -m pip install --break-system-packages --upgrade pyinstaller
+          else
+            python -m pip install --upgrade pyinstaller
+          fi
+
+      - name: Build portable bundle with PyInstaller
+        shell: bash
+        run: |
+          PY="python"
+          if [ "${{ runner.os }}" = "Linux" ]; then
+            PY="python3"
+          fi
+          "$PY" -m PyInstaller \
+            --noconfirm \
+            --clean \
+            --windowed \
+            --onedir \
+            --name BilisimTerimleri \
+            --add-data "data/seed_terms.json${{ matrix.add_sep }}data" \
+            --add-data "data/formulas.json${{ matrix.add_sep }}data" \
+            app.py
+
+      - name: Package Windows ZIP
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path release_pkg/BilisimTerimleri-Windows-x64 | Out-Null
+          Copy-Item -Recurse dist/BilisimTerimleri/* release_pkg/BilisimTerimleri-Windows-x64/
+          Copy-Item README.md, KULLANIM.md, FORMULLER.md release_pkg/BilisimTerimleri-Windows-x64/
+          Compress-Archive -Path release_pkg/BilisimTerimleri-Windows-x64 -DestinationPath BilisimTerimleri-Windows-x64.zip -Force
+
+      - name: Package Linux tar.gz
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          mkdir -p release_pkg/BilisimTerimleri-Linux-x64
+          cp -r dist/BilisimTerimleri/* release_pkg/BilisimTerimleri-Linux-x64/
+          cp README.md KULLANIM.md FORMULLER.md release_pkg/BilisimTerimleri-Linux-x64/
+          tar -czf BilisimTerimleri-Linux-x64.tar.gz -C release_pkg BilisimTerimleri-Linux-x64
+
+      - name: Package macOS ZIP
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          mkdir -p release_pkg/BilisimTerimleri-macOS-arm64
+          cp -R dist/BilisimTerimleri.app release_pkg/BilisimTerimleri-macOS-arm64/
+          cp README.md KULLANIM.md FORMULLER.md release_pkg/BilisimTerimleri-macOS-arm64/
+          ditto -c -k --sequesterRsrc --keepParent release_pkg/BilisimTerimleri-macOS-arm64 BilisimTerimleri-macOS-arm64.zip
+
+      - name: Upload package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: BilisimTerimleri-${{ matrix.label }}
+          path: |
+            BilisimTerimleri-*.zip
+            BilisimTerimleri-*.tar.gz
+
+  release:
+    name: Publish GitHub Release
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          cat <<'EOF' > release_notes.md
+          Taşınabilir (USB/çevrimdışı) paketler — Windows x64, Linux x64 ve macOS ARM64.
+
+          - **796 benzersiz terim** (38 kategori)
+          - **25 matematiksel ve AI formülü**
+          - Python kurulumu gerektirmez; `UserData/terms.sqlite3` paketin yanında otomatik oluşturulur.
+          EOF
+          gh release create "$TAG" artifacts/* \
+            --repo "${{ github.repository }}" \
+            --title "Bilişim Terimleri Sözlüğü $TAG" \
+            --notes-file release_notes.md
