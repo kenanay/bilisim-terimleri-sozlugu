@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bilişim Terimleri Sözlüğü • Kenan AY</title>
+  <meta name="description" content="796 İngilizce-Türkçe bilişim terimi, 38 kategori ve 25 AI/algoritma formülü — çevrimdışı masaüstü ve web sözlüğü." />
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #eef2f6;
+      --border: #d8e0e8;
+      --text: #18222f;
+      --muted: #5a6a7a;
+      --accent: #19548a;
+      --accent-soft: #e3effa;
+      --link: #1565c0;
+      --formula: #0b4f9c;
+      --var: #0e6b2d;
+      --shadow: 0 2px 10px rgba(16, 36, 58, 0.06);
+    }
+    [data-theme="dark"] {
+      --bg: #16181d;
+      --surface: #1f232b;
+      --surface-alt: #282d37;
+      --border: #353c49;
+      --text: #e6eaf0;
+      --muted: #98a4b3;
+      --accent: #7cc4ff;
+      --accent-soft: #26384d;
+      --link: #64b5f6;
+      --formula: #7cc4ff;
+      --var: #81c784;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      letter-spacing: 0.02em;
+      color: var(--accent);
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn:hover { background: var(--accent-soft); border-color: var(--accent); }
+    .btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+
+    .controls {
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .search-wrap {
+      position: relative;
+      flex: 1 1 280px;
+      max-width: 460px;
+    }
+    .search-wrap input {
+      width: 100%;
+      padding: 9px 34px 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.94rem;
+    }
+    .search-wrap input:focus, select:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+    .clear-btn {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 1.1rem;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+    select {
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.9rem;
+      max-width: 100%;
+    }
+    .count-badge {
+      margin-left: auto;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(300px, 420px) 1fr;
+      gap: 14px;
+      padding: 14px 20px;
+      min-height: 0;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      max-height: calc(100vh - 205px);
+    }
+    .list-scroll {
+      overflow-y: auto;
+      flex: 1;
+    }
+    .list-item {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      transition: background 0.1s;
+    }
+    .list-item:hover { background: var(--surface-alt); }
+    .list-item.selected { background: var(--accent-soft); border-left: 3px solid var(--accent); }
+    .list-term { font-weight: 600; font-size: 0.95rem; }
+    .list-abbr {
+      font-size: 0.78rem;
+      color: var(--accent);
+      background: var(--surface-alt);
+      padding: 1px 6px;
+      border-radius: 99px;
+      margin-left: 6px;
+    }
+    .list-cat { font-size: 0.78rem; color: var(--muted); text-align: right; flex-shrink: 0; }
+
+    .detail-scroll {
+      overflow-y: auto;
+      padding: 22px 26px;
+      flex: 1;
+      line-height: 1.6;
+    }
+    .detail-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    .detail-title { margin: 0; font-size: 1.55rem; color: var(--accent); }
+    .detail-meta { margin-top: 4px; font-size: 0.88rem; color: var(--muted); }
+    .section-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 700;
+      margin: 16px 0 4px;
+    }
+    .formula-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--formula);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      overflow-x: auto;
+    }
+    .var-list {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9rem;
+      color: var(--var);
+      background: var(--surface-alt);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin: 4px 0;
+    }
+    .tag {
+      display: inline-block;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 2px 10px;
+      font-size: 0.8rem;
+      margin: 3px 4px 3px 0;
+    }
+    .tag-link {
+      cursor: pointer;
+      color: var(--link);
+      border-color: var(--accent);
+    }
+    .tag-link:hover { background: var(--accent-soft); }
+    a.ext-link { color: var(--link); word-break: break-all; }
+    .empty-state {
+      padding: 40px 24px;
+      text-align: center;
+      color: var(--muted);
+    }
+    footer {
+      padding: 8px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--accent);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 99;
+    }
+    .toast.show { opacity: 1; }
+    @media (max-width: 860px) {
+      main { grid-template-columns: 1fr; }
+      .panel { max-height: 46vh; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>BİLİŞİM TERİMLERİ SÖZLÜĞÜ</h1>
+      <p id="headerStats">İngilizce–Türkçe Bilişim Sözlüğü &amp; Formül Referansı</p>
+    </div>
+    <div class="header-actions">
+      <button id="tabTerms" class="btn active" type="button">📚 Sözlük</button>
+      <button id="tabFormulas" class="btn" type="button">📐 Formüller</button>
+      <button id="themeToggle" class="btn" type="button">🌙 Koyu Mod</button>
+      <a class="btn" href="https://github.com/kenanay/bilisim-terimleri-sozlugu/releases" target="_blank" rel="noopener">⬇ Masaüstü (Win/Mac/Linux)</a>
+      <a class="btn" href="https://github.com/kenanay/bilisim-terimleri-sozlugu" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </header>
+
+  <section class="controls">
+    <div class="search-wrap">
+      <input id="searchInput" type="search" placeholder="Terim, kısaltma, Türkçe/İngilizce tanım veya etiket ara… (/)" autocomplete="off" />
+      <button id="clearSearch" class="clear-btn" type="button" title="Temizle">×</button>
+    </div>
+    <select id="categorySelect" aria-label="Kategori filtresi"></select>
+    <select id="subcatSelect" aria-label="Alt kategori filtresi" style="display:none;"></select>
+    <span id="resultCount" class="count-badge">Yükleniyor…</span>
+  </section>
+
+  <main>
+    <section class="panel">
+      <div id="itemList" class="list-scroll"></div>
+    </section>
+    <section class="panel">
+      <div id="detailPane" class="detail-scroll">
+        <div class="empty-state">Soldaki listeden bir kayıt seçin.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Çevrimdışı masaüstü sürümü USB/SSD üzerinden Python gerektirmeden çalışır.</span>
+    <span>Geliştirici: Kenan AY</span>
+  </footer>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const state = {
+      mode: 'terms',
+      terms: [],
+      formulas: [],
+      filtered: [],
+      selectedIndex: -1,
+    };
+
+    const el = {
+      headerStats: document.getElementById('headerStats'),
+      tabTerms: document.getElementById('tabTerms'),
+      tabFormulas: document.getElementById('tabFormulas'),
+      themeToggle: document.getElementById('themeToggle'),
+      searchInput: document.getElementById('searchInput'),
+      clearSearch: document.getElementById('clearSearch'),
+      categorySelect: document.getElementById('categorySelect'),
+      subcatSelect: document.getElementById('subcatSelect'),
+      resultCount: document.getElementById('resultCount'),
+      itemList: document.getElementById('itemList'),
+      detailPane: document.getElementById('detailPane'),
+      toast: document.getElementById('toast'),
+    };
+
+    function trNorm(text) {
+      if (!text) return '';
+      return String(text)
+        .normalize('NFKC')
+        .replace(/İ/g, 'i')
+        .replace(/I/g, 'i')
+        .replace(/ı/g, 'i')
+        .toLowerCase()
+        .replace(/\u0307/g, '');
+    }
+
+    function esc(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg) {
+      el.toast.textContent = msg;
+      el.toast.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.toast.classList.remove('show'), 1800);
+    }
+
+    function applyTheme(dark) {
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      el.themeToggle.textContent = dark ? '☀️ Aydınlık Mod' : '🌙 Koyu Mod';
+      try { localStorage.setItem('bts_theme', dark ? 'dark' : 'light'); } catch {}
+    }
+
+    function initTheme() {
+      let saved = null;
+      try { saved = localStorage.getItem('bts_theme'); } catch {}
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      applyTheme(saved ? saved === 'dark' : prefersDark);
+    }
+
+    function populateCategories() {
+      if (state.mode === 'terms') {
+        const counts = new Map();
+        state.terms.forEach(t => counts.set(t.category, (counts.get(t.category) || 0) + 1));
+        const cats = [...counts.keys()].sort((a, b) => a.localeCompare(b));
+        el.categorySelect.innerHTML =
+          `<option value="__ALL__">Tüm kategoriler (${state.terms.length})</option>` +
+          cats.map(c => `<option value="${esc(c)}">${esc(c)} (${counts.get(c)})</option>`).join('');
+        el.subcatSelect.style.display = 'none';
+      } else {
+        const cats = [...new Set(state.formulas.map(f => f.category))].sort();
+        el.categorySelect.innerHTML =
+          `<option value="__ALL__">Tüm kategoriler (${state.formulas.length})</option>` +
+          cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+        el.subcatSelect.style.display = '';
+        populateSubcategories();
+      }
+    }
+
+    function populateSubcategories() {
+      const cat = el.categorySelect.value;
+      const items = cat === '__ALL__' ? state.formulas : state.formulas.filter(f => f.category === cat);
+      const subcats = [...new Set(items.map(f => f.subcategory))].sort();
+      el.subcatSelect.innerHTML =
+        `<option value="__ALL__">Tüm alt kategoriler</option>` +
+        subcats.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+    }
+
+    function filterAndRender(selectFirst = false) {
+      const q = trNorm(el.searchInput.value.trim());
+      const cat = el.categorySelect.value;
+
+      if (state.mode === 'terms') {
+        state.filtered = state.terms.filter(t => {
+          if (cat !== '__ALL__' && t.category !== cat) return false;
+          if (!q) return true;
+          return t._search.includes(q);
+        });
+        el.resultCount.textContent = `${state.filtered.length} / ${state.terms.length} terim`;
+      } else {
+        const sub = el.subcatSelect.value;
+        state.filtered = state.formulas.filter(f => {
+          if (cat !== '__ALL__' && f.category !== cat) return false;
+          if (sub !== '__ALL__' && f.subcategory !== sub) return false;
+          if (!q) return true;
+          return f._search.includes(q);
+        });
+        el.resultCount.textContent = `${state.filtered.length} / ${state.formulas.length} formül`;
+      }
+
+      if (state.filtered.length === 0) {
+        state.selectedIndex = -1;
+        el.itemList.innerHTML = `<div class="empty-state">Eşleşen kayıt bulunamadı.</div>`;
+        el.detailPane.innerHTML = `<div class="empty-state">Farklı bir anahtar kelime veya kategori deneyin.</div>`;
+        return;
+      }
+
+      if (selectFirst || state.selectedIndex < 0 || state.selectedIndex >= state.filtered.length) {
+        state.selectedIndex = 0;
+      }
+
+      renderList();
+      renderDetail();
+    }
+
+    function renderList() {
+      const frag = document.createDocumentFragment();
+      state.filtered.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = 'list-item' + (idx === state.selectedIndex ? ' selected' : '');
+        if (state.mode === 'terms') {
+          div.innerHTML = `
+            <div>
+              <span class="list-term">${esc(item.term)}</span>
+              ${item.abbreviation ? `<span class="list-abbr">${esc(item.abbreviation)}</span>` : ''}
+            </div>
+            <span class="list-cat">${esc(item.category)}</span>
+          `;
+        } else {
+          div.innerHTML = `
+            <div class="list-term">${esc(item.name)}</div>
+            <span class="list-cat">${esc(item.subcategory)}</span>
+          `;
+        }
+        div.addEventListener('click', () => {
+          state.selectedIndex = idx;
+          document.querySelectorAll('.list-item.selected').forEach(n => n.classList.remove('selected'));
+          div.classList.add('selected');
+          renderDetail();
+        });
+        frag.appendChild(div);
+      });
+      el.itemList.innerHTML = '';
+      el.itemList.appendChild(frag);
+    }
+
+    function renderDetail() {
+      const item = state.filtered[state.selectedIndex];
+      if (!item) return;
+
+      if (state.mode === 'terms') {
+        const tags = (item.tags || '').split(',').map(s => s.trim()).filter(Boolean);
+        const urlOk = item.source_url && /^https?:\/\//.test(item.source_url);
+        el.detailPane.innerHTML = `
+          <div class="detail-header">
+            <div>
+              <h2 class="detail-title">${esc(item.term)}</h2>
+              <div class="detail-meta">
+                ${item.abbreviation ? `<strong>${esc(item.abbreviation)}</strong> • ` : ''}${esc(item.category)}
+              </div>
+            </div>
+            <button id="copyBtn" class="btn" type="button">📋 Kopyala</button>
+          </div>
+          <div class="section-label">Türkçe Açıklama</div>
+          <p>${esc(item.definition_tr)}</p>
+          <div class="section-label">English Definition</div>
+          <p>${esc(item.definition_en)}</p>
+          ${tags.length ? `<div class="section-label">Etiketler</div><div>${tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>` : ''}
+          <div class="section-label">Kaynak Bağlantısı</div>
+          <p>${urlOk ? `<a class="ext-link" href="${esc(item.source_url)}" target="_blank" rel="noopener">${esc(item.source_url)}</a>` : '—'}</p>
+          ${item.notes ? `<div class="section-label">Notlar</div><p>${esc(item.notes)}</p>` : ''}
+        `;
+        document.getElementById('copyBtn').addEventListener('click', () => {
+          const text = `${item.term}${item.abbreviation ? ' (' + item.abbreviation + ')' : ''}\nKategori: ${item.category}\nEN: ${item.definition_en}\nTR: ${item.definition_tr}`;
+          navigator.clipboard?.writeText(text).then(() => showToast(`'${item.term}' kopyalandı.`));
+        });
+      } else {
+        const vars = Object.entries(item.variables || {})
+          .map(([k, v]) => `${esc(k)} = ${esc(v)}`).join('<br>');
+        const rel = (item.related_terms || []);
+        const cases = (item.use_cases || []);
+        el.detailPane.innerHTML = `
+          <div class="detail-header">
+            <div>
+              <h2 class="detail-title">${esc(item.name)}</h2>
+              <div class="detail-meta">${esc(item.category)} • ${esc(item.subcategory)}</div>
+            </div>
+            <button id="copyBtn" class="btn" type="button">📋 Formülü Kopyala</button>
+          </div>
+          <div class="section-label">Formül</div>
+          <div class="formula-box">${esc(item.formula)}</div>
+          <div class="section-label">Açıklama (Türkçe)</div>
+          <p>${esc(item.description_tr)}</p>
+          <div class="section-label">Description (English)</div>
+          <p>${esc(item.description_en)}</p>
+          <div class="section-label">Değişken Tanımları</div>
+          <div class="var-list">${vars}</div>
+          <div class="section-label">Kullanım Alanı</div>
+          <p>${esc(item.usage_tr)}<br><small style="color:var(--muted)">${esc(item.usage)}</small></p>
+          <div class="section-label">Amaç</div>
+          <p>${esc(item.purpose_tr)}<br><small style="color:var(--muted)">${esc(item.purpose)}</small></p>
+          ${rel.length ? `<div class="section-label">İlgili Terimler (sözlükte açmak için tıklayın)</div><div id="relTerms">${rel.map(t => `<span class="tag tag-link" data-term="${esc(t)}">${esc(t)}</span>`).join('')}</div>` : ''}
+          ${cases.length ? `<div class="section-label">Kullanım Örnekleri</div><ul>${cases.map(u => `<li>${esc(u)}</li>`).join('')}</ul>` : ''}
+        `;
+        document.getElementById('copyBtn').addEventListener('click', () => {
+          const text = `${item.name}\n${item.formula}\n\n${item.description_tr}`;
+          navigator.clipboard?.writeText(text).then(() => showToast(`'${item.name}' kopyalandı.`));
+        });
+        document.querySelectorAll('#relTerms .tag-link').forEach(node => {
+          node.addEventListener('click', () => jumpToTerm(node.dataset.term));
+        });
+      }
+    }
+
+    function jumpToTerm(termName) {
+      setMode('terms');
+      el.categorySelect.value = '__ALL__';
+      el.searchInput.value = termName;
+      filterAndRender(true);
+      const norm = trNorm(termName);
+      const exactIdx = state.filtered.findIndex(t => trNorm(t.term) === norm || trNorm(t.abbreviation) === norm);
+      if (exactIdx >= 0) {
+        state.selectedIndex = exactIdx;
+        renderList();
+        renderDetail();
+      }
+    }
+
+    function setMode(mode) {
+      state.mode = mode;
+      el.tabTerms.classList.toggle('active', mode === 'terms');
+      el.tabFormulas.classList.toggle('active', mode === 'formulas');
+      el.searchInput.value = '';
+      populateCategories();
+      filterAndRender(true);
+    }
+
+    async function boot() {
+      initTheme();
+      try {
+        const [termsRes, formRes] = await Promise.all([
+          fetch('./data/seed_terms.json'),
+          fetch('./data/formulas.json'),
+        ]);
+        const terms = await termsRes.json();
+        const formulas = await formRes.json();
+
+        state.terms = terms
+          .sort((a, b) => a.term.localeCompare(b.term, 'en', { sensitivity: 'base' }))
+          .map(t => ({
+            ...t,
+            _search: trNorm(`${t.term} ${t.abbreviation} ${t.definition_en} ${t.definition_tr} ${t.tags} ${t.category}`),
+          }));
+        state.formulas = formulas.map(f => ({
+          ...f,
+          _search: trNorm(`${f.name} ${f.category} ${f.subcategory} ${f.description_en} ${f.description_tr} ${(f.related_terms || []).join(' ')}`),
+        }));
+
+        const catCount = new Set(state.terms.map(t => t.category)).size;
+        el.headerStats.textContent = `${state.terms.length} terim • ${catCount} kategori • ${state.formulas.length} formül`;
+        el.tabTerms.textContent = `📚 Sözlük (${state.terms.length})`;
+        el.tabFormulas.textContent = `📐 Formüller (${state.formulas.length})`;
+
+        populateCategories();
+        filterAndRender(true);
+      } catch (err) {
+        el.itemList.innerHTML = `<div class="empty-state">Veriler yüklenemedi: ${esc(err.message)}</div>`;
+      }
+    }
+
+    el.tabTerms.addEventListener('click', () => setMode('terms'));
+    el.tabFormulas.addEventListener('click', () => setMode('formulas'));
+    el.themeToggle.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      applyTheme(!isDark);
+    });
+    el.searchInput.addEventListener('input', () => filterAndRender(true));
+    el.clearSearch.addEventListener('click', () => {
+      el.searchInput.value = '';
+      filterAndRender(true);
+      el.searchInput.focus();
+    });
+    el.categorySelect.addEventListener('change', () => {
+      if (state.mode === 'formulas') populateSubcategories();
+      filterAndRender(true);
+    });
+    el.subcatSelect.addEventListener('change', () => filterAndRender(true));
+
+    document.addEventListener('keydown', e => {
+      if ((e.key === '/' || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) && document.activeElement !== el.searchInput) {
+        e.preventDefault();
+        el.searchInput.focus();
+        el.searchInput.select();
+      } else if (e.key === 'Escape' && el.searchInput.value) {
+        el.searchInput.value = '';
+        filterAndRender(true);
+      }
+    });
+
+    boot();
+  </script>
+</body>
+</html>
