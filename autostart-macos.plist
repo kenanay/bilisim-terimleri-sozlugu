@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.kenanay.bilisimterimleri</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/local/bin/python3</string>
+        <string>/path/to/Bilisim_Terimleri_Portable/app.py</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <false/>
+</dict>
+</plist>
+
+<!-- Kurulum:
+1. Python3 yolunu kontrol edin: which python3
+2. Uygulama yolunu gerçek yolla değiştirin
+3. Dosyayı LaunchAgents'a kopyalayın:
+   cp autostart-macos.plist ~/Library/LaunchAgents/com.kenanay.bilisimterimleri.plist
+4. Yükleyin: launchctl load ~/Library/LaunchAgents/com.kenanay.bilisimterimleri.plist
+-->

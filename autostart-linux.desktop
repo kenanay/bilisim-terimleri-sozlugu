@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Bilişim Terimleri Sözlüğü
+Comment=Offline bilingual IT terminology dictionary
+Exec=/usr/bin/python3 /path/to/Bilisim_Terimleri_Portable/app.py
+Icon=accessories-dictionary
+Terminal=false
+Categories=Education;Development;
+
+# Kurulum: Bu dosyayı ~/.config/autostart/ klasörüne kopyalayın
+# ve Exec ve Icon yollarını gerçek yollarla güncelleyin
+# cp autostart-linux.desktop ~/.config/autostart/

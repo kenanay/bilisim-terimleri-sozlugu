@@ -1,0 +1,638 @@
+[
+  {
+    "id": 1,
+    "name": "Mean Squared Error (MSE)",
+    "formula": "MSE = (1/n) Σ(yᵢ - ŷᵢ)²",
+    "latex": "MSE = \\frac{1}{n} \\sum_{i=1}^{n} (y_i - \\hat{y}_i)^2",
+    "category": "AI & Machine Learning",
+    "subcategory": "Loss Functions",
+    "description_en": "Measures the average squared difference between predicted and actual values.",
+    "description_tr": "Tahmin edilen ve gerçek değerler arasındaki ortalama kare farkını ölçer.",
+    "variables": {
+      "n": "Number of samples / Örnek sayısı",
+      "yᵢ": "Actual value / Gerçek değer",
+      "ŷᵢ": "Predicted value / Tahmin edilen değer",
+      "Σ": "Summation / Toplam"
+    },
+    "usage": "Regression model evaluation, neural network training",
+    "usage_tr": "Regresyon modeli değerlendirme, sinir ağı eğitimi",
+    "purpose": "Quantify prediction error in regression problems",
+    "purpose_tr": "Regresyon problemlerinde tahmin hatasını ölçmek",
+    "related_terms": ["Machine Learning", "Neural Network", "Regression"],
+    "use_cases": [
+      "Linear regression optimization",
+      "Neural network loss calculation",
+      "Time series forecasting evaluation"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Cross-Entropy Loss",
+    "formula": "L = -Σ yᵢ log(ŷᵢ)",
+    "latex": "L = -\\sum_{i=1}^{n} y_i \\log(\\hat{y}_i)",
+    "category": "AI & Machine Learning",
+    "subcategory": "Loss Functions",
+    "description_en": "Measures the performance of a classification model whose output is a probability.",
+    "description_tr": "Çıktısı olasılık olan bir sınıflandırma modelinin performansını ölçer.",
+    "variables": {
+      "L": "Loss / Kayıp",
+      "yᵢ": "True probability (0 or 1) / Gerçek olasılık (0 veya 1)",
+      "ŷᵢ": "Predicted probability / Tahmin edilen olasılık",
+      "log": "Natural logarithm / Doğal logaritma"
+    },
+    "usage": "Classification tasks, neural networks",
+    "usage_tr": "Sınıflandırma görevleri, sinir ağları",
+    "purpose": "Measure difference between two probability distributions",
+    "purpose_tr": "İki olasılık dağılımı arasındaki farkı ölçmek",
+    "related_terms": ["Classification", "Neural Network", "Softmax"],
+    "use_cases": [
+      "Image classification",
+      "Natural language processing",
+      "Binary classification problems"
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Sigmoid Function",
+    "formula": "σ(x) = 1 / (1 + e⁻ˣ)",
+    "latex": "\\sigma(x) = \\frac{1}{1 + e^{-x}}",
+    "category": "AI & Machine Learning",
+    "subcategory": "Activation Functions",
+    "description_en": "Transforms input to a value between 0 and 1, used for binary classification.",
+    "description_tr": "Girdiyi 0 ile 1 arasında bir değere dönüştürür, ikili sınıflandırma için kullanılır.",
+    "variables": {
+      "σ": "Sigma function / Sigma fonksiyonu",
+      "x": "Input value / Girdi değeri",
+      "e": "Euler's number (~2.718) / Euler sayısı (~2.718)"
+    },
+    "usage": "Neural network activation, logistic regression",
+    "usage_tr": "Sinir ağı aktivasyonu, lojistik regresyon",
+    "purpose": "Convert any input to probability-like output (0-1 range)",
+    "purpose_tr": "Herhangi bir girdiyi olasılık benzeri çıktıya (0-1 aralığı) dönüştürmek",
+    "related_terms": ["Neural Network", "Activation Function", "Logistic Regression"],
+    "use_cases": [
+      "Binary classification output layer",
+      "Gate mechanisms in LSTM",
+      "Probability estimation"
+    ]
+  },
+  {
+    "id": 4,
+    "name": "ReLU (Rectified Linear Unit)",
+    "formula": "f(x) = max(0, x)",
+    "latex": "f(x) = \\max(0, x)",
+    "category": "AI & Machine Learning",
+    "subcategory": "Activation Functions",
+    "description_en": "Returns 0 for negative inputs and x for positive inputs.",
+    "description_tr": "Negatif girdiler için 0, pozitif girdiler için x değerini döndürür.",
+    "variables": {
+      "f(x)": "Output / Çıktı",
+      "x": "Input value / Girdi değeri",
+      "max": "Maximum function / Maksimum fonksiyonu"
+    },
+    "usage": "Deep neural networks, convolutional neural networks",
+    "usage_tr": "Derin sinir ağları, evrişimli sinir ağları",
+    "purpose": "Introduce non-linearity while maintaining computational efficiency",
+    "purpose_tr": "Hesaplama verimliliğini korurken doğrusal olmayan özellik eklemek",
+    "related_terms": ["Neural Network", "Activation Function", "Deep Learning"],
+    "use_cases": [
+      "Hidden layers in deep networks",
+      "CNN feature extraction",
+      "Fast gradient computation"
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Softmax Function",
+    "formula": "softmax(xᵢ) = e^xᵢ / Σⱼ e^xⱼ",
+    "latex": "\\text{softmax}(x_i) = \\frac{e^{x_i}}{\\sum_{j=1}^{K} e^{x_j}}",
+    "category": "AI & Machine Learning",
+    "subcategory": "Activation Functions",
+    "description_en": "Converts a vector of values to probability distribution that sums to 1.",
+    "description_tr": "Değer vektörünü toplamı 1 olan olasılık dağılımına dönüştürür.",
+    "variables": {
+      "xᵢ": "Input value for class i / i sınıfı için girdi değeri",
+      "e": "Euler's number / Euler sayısı",
+      "K": "Number of classes / Sınıf sayısı",
+      "Σⱼ": "Sum over all classes / Tüm sınıflar üzerinden toplam"
+    },
+    "usage": "Multi-class classification output layer",
+    "usage_tr": "Çok sınıflı sınıflandırma çıktı katmanı",
+    "purpose": "Convert raw scores to probabilities for multiple classes",
+    "purpose_tr": "Ham skorları birden çok sınıf için olasılıklara dönüştürmek",
+    "related_terms": ["Neural Network", "Classification", "Cross-Entropy Loss"],
+    "use_cases": [
+      "Multi-class image classification",
+      "NLP token classification",
+      "Attention mechanisms"
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Gradient Descent Update Rule",
+    "formula": "θₙₑw = θₒₗd - α∇J(θ)",
+    "latex": "\\theta_{new} = \\theta_{old} - \\alpha \\nabla J(\\theta)",
+    "category": "AI & Machine Learning",
+    "subcategory": "Optimization",
+    "description_en": "Updates model parameters in the direction that reduces the loss function.",
+    "description_tr": "Model parametrelerini kayıp fonksiyonunu azaltan yönde günceller.",
+    "variables": {
+      "θ": "Model parameters (weights) / Model parametreleri (ağırlıklar)",
+      "α": "Learning rate / Öğrenme oranı",
+      "∇J(θ)": "Gradient of loss function / Kayıp fonksiyonunun gradyanı",
+      "J": "Loss/Cost function / Kayıp/Maliyet fonksiyonu"
+    },
+    "usage": "Training machine learning models",
+    "usage_tr": "Makine öğrenmesi modellerini eğitme",
+    "purpose": "Minimize loss function by iteratively updating parameters",
+    "purpose_tr": "Parametreleri yinelemeli olarak güncelleyerek kayıp fonksiyonunu minimize etmek",
+    "related_terms": ["Optimization", "Backpropagation", "Learning Rate"],
+    "use_cases": [
+      "Neural network training",
+      "Linear regression optimization",
+      "Any differentiable model training"
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Accuracy",
+    "formula": "Accuracy = (TP + TN) / (TP + TN + FP + FN)",
+    "latex": "\\text{Accuracy} = \\frac{TP + TN}{TP + TN + FP + FN}",
+    "category": "AI & Machine Learning",
+    "subcategory": "Evaluation Metrics",
+    "description_en": "Proportion of correct predictions among total predictions.",
+    "description_tr": "Toplam tahminler arasındaki doğru tahmin oranı.",
+    "variables": {
+      "TP": "True Positives / Doğru Pozitifler",
+      "TN": "True Negatives / Doğru Negatifler",
+      "FP": "False Positives / Yanlış Pozitifler",
+      "FN": "False Negatives / Yanlış Negatifler"
+    },
+    "usage": "Classification model evaluation",
+    "usage_tr": "Sınıflandırma modeli değerlendirme",
+    "purpose": "Measure overall correctness of predictions",
+    "purpose_tr": "Tahminlerin genel doğruluğunu ölçmek",
+    "related_terms": ["Classification", "Precision", "Recall"],
+    "use_cases": [
+      "Balanced dataset evaluation",
+      "General classification performance",
+      "Model comparison"
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Precision",
+    "formula": "Precision = TP / (TP + FP)",
+    "latex": "\\text{Precision} = \\frac{TP}{TP + FP}",
+    "category": "AI & Machine Learning",
+    "subcategory": "Evaluation Metrics",
+    "description_en": "Proportion of correct positive predictions among all positive predictions.",
+    "description_tr": "Tüm pozitif tahminler arasındaki doğru pozitif tahmin oranı.",
+    "variables": {
+      "TP": "True Positives / Doğru Pozitifler",
+      "FP": "False Positives / Yanlış Pozitifler"
+    },
+    "usage": "Classification evaluation, especially when false positives are costly",
+    "usage_tr": "Sınıflandırma değerlendirme, özellikle yanlış pozitiflerin maliyetli olduğu durumlar",
+    "purpose": "Measure reliability of positive predictions",
+    "purpose_tr": "Pozitif tahminlerin güvenilirliğini ölçmek",
+    "related_terms": ["Classification", "Recall", "F1 Score"],
+    "use_cases": [
+      "Spam detection",
+      "Medical diagnosis",
+      "Fraud detection"
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Recall (Sensitivity)",
+    "formula": "Recall = TP / (TP + FN)",
+    "latex": "\\text{Recall} = \\frac{TP}{TP + FN}",
+    "category": "AI & Machine Learning",
+    "subcategory": "Evaluation Metrics",
+    "description_en": "Proportion of actual positives that were correctly identified.",
+    "description_tr": "Doğru tanımlanan gerçek pozitiflerin oranı.",
+    "variables": {
+      "TP": "True Positives / Doğru Pozitifler",
+      "FN": "False Negatives / Yanlış Negatifler"
+    },
+    "usage": "Classification evaluation, especially when false negatives are costly",
+    "usage_tr": "Sınıflandırma değerlendirme, özellikle yanlış negatiflerin maliyetli olduğu durumlar",
+    "purpose": "Measure ability to find all positive instances",
+    "purpose_tr": "Tüm pozitif örnekleri bulma yeteneğini ölçmek",
+    "related_terms": ["Classification", "Precision", "F1 Score"],
+    "use_cases": [
+      "Cancer detection",
+      "Search engines",
+      "Information retrieval"
+    ]
+  },
+  {
+    "id": 10,
+    "name": "F1 Score",
+    "formula": "F1 = 2 × (Precision × Recall) / (Precision + Recall)",
+    "latex": "F_1 = 2 \\times \\frac{\\text{Precision} \\times \\text{Recall}}{\\text{Precision} + \\text{Recall}}",
+    "category": "AI & Machine Learning",
+    "subcategory": "Evaluation Metrics",
+    "description_en": "Harmonic mean of precision and recall, balances both metrics.",
+    "description_tr": "Precision ve recall'ın harmonik ortalaması, her iki metriği dengeler.",
+    "variables": {
+      "Precision": "Precision metric / Kesinlik metriği",
+      "Recall": "Recall metric / Duyarlılık metriği"
+    },
+    "usage": "Classification evaluation with imbalanced datasets",
+    "usage_tr": "Dengesiz veri setleri ile sınıflandırma değerlendirme",
+    "purpose": "Balance precision and recall into single metric",
+    "purpose_tr": "Precision ve recall'ı tek bir metrikte dengelemek",
+    "related_terms": ["Precision", "Recall", "Classification"],
+    "use_cases": [
+      "Imbalanced classification",
+      "Model selection",
+      "Binary classification evaluation"
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Euclidean Distance",
+    "formula": "d(p,q) = √(Σ(pᵢ - qᵢ)²)",
+    "latex": "d(p,q) = \\sqrt{\\sum_{i=1}^{n} (p_i - q_i)^2}",
+    "category": "Algorithms & Data Structures",
+    "subcategory": "Distance Metrics",
+    "description_en": "Straight-line distance between two points in Euclidean space.",
+    "description_tr": "Öklid uzayında iki nokta arasındaki düz çizgi mesafesi.",
+    "variables": {
+      "d": "Distance / Mesafe",
+      "p, q": "Two points / İki nokta",
+      "pᵢ, qᵢ": "Coordinates / Koordinatlar",
+      "n": "Number of dimensions / Boyut sayısı"
+    },
+    "usage": "K-NN, clustering, similarity measurement",
+    "usage_tr": "K-NN, kümeleme, benzerlik ölçümü",
+    "purpose": "Measure distance between data points",
+    "purpose_tr": "Veri noktaları arasındaki mesafeyi ölçmek",
+    "related_terms": ["K-Nearest Neighbors", "Clustering", "Distance Metric"],
+    "use_cases": [
+      "K-means clustering",
+      "K-NN classification",
+      "Image similarity"
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Cosine Similarity",
+    "formula": "cos(θ) = (A·B) / (||A|| ||B||)",
+    "latex": "\\cos(\\theta) = \\frac{A \\cdot B}{||A|| \\times ||B||}",
+    "category": "AI & Machine Learning",
+    "subcategory": "Similarity Metrics",
+    "description_en": "Measures similarity between two vectors based on angle, not magnitude.",
+    "description_tr": "İki vektör arasındaki benzerliği büyüklük değil açı bazında ölçer.",
+    "variables": {
+      "A, B": "Two vectors / İki vektör",
+      "A·B": "Dot product / İç çarpım",
+      "||A||": "Magnitude of A / A'nın büyüklüğü",
+      "θ": "Angle between vectors / Vektörler arası açı"
+    },
+    "usage": "Text similarity, recommendation systems",
+    "usage_tr": "Metin benzerliği, öneri sistemleri",
+    "purpose": "Measure similarity ignoring magnitude differences",
+    "purpose_tr": "Büyüklük farklarını göz ardı ederek benzerliği ölçmek",
+    "related_terms": ["Vector", "Similarity", "Natural Language Processing"],
+    "use_cases": [
+      "Document similarity",
+      "Word embeddings",
+      "Recommendation systems"
+    ]
+  },
+  {
+    "id": 13,
+    "name": "Information Gain",
+    "formula": "IG(S,A) = H(S) - Σ(|Sᵥ|/|S|)H(Sᵥ)",
+    "latex": "IG(S,A) = H(S) - \\sum_{v \\in V} \\frac{|S_v|}{|S|} H(S_v)",
+    "category": "AI & Machine Learning",
+    "subcategory": "Decision Trees",
+    "description_en": "Measures reduction in entropy after splitting dataset by an attribute.",
+    "description_tr": "Veri setini bir özelliğe göre böldükten sonra entropideki azalmayı ölçer.",
+    "variables": {
+      "IG": "Information Gain / Bilgi Kazancı",
+      "S": "Dataset / Veri seti",
+      "A": "Attribute / Özellik",
+      "H": "Entropy / Entropi",
+      "Sᵥ": "Subset for value v / v değeri için alt küme"
+    },
+    "usage": "Decision tree construction",
+    "usage_tr": "Karar ağacı oluşturma",
+    "purpose": "Select best attribute for splitting in decision trees",
+    "purpose_tr": "Karar ağaçlarında bölme için en iyi özelliği seçmek",
+    "related_terms": ["Decision Tree", "Entropy", "Classification"],
+    "use_cases": [
+      "ID3 algorithm",
+      "Feature selection",
+      "Decision tree learning"
+    ]
+  },
+  {
+    "id": 14,
+    "name": "Entropy",
+    "formula": "H(X) = -Σ p(x) log₂ p(x)",
+    "latex": "H(X) = -\\sum_{i=1}^{n} p(x_i) \\log_2 p(x_i)",
+    "category": "AI & Machine Learning",
+    "subcategory": "Information Theory",
+    "description_en": "Measures uncertainty or randomness in a dataset.",
+    "description_tr": "Bir veri setindeki belirsizlik veya rastgeleliği ölçer.",
+    "variables": {
+      "H": "Entropy / Entropi",
+      "X": "Random variable / Rastgele değişken",
+      "p(x)": "Probability of x / x'in olasılığı",
+      "log₂": "Logarithm base 2 / Taban 2 logaritma"
+    },
+    "usage": "Decision trees, information theory",
+    "usage_tr": "Karar ağaçları, bilgi teorisi",
+    "purpose": "Quantify information content and uncertainty",
+    "purpose_tr": "Bilgi içeriğini ve belirsizliği ölçmek",
+    "related_terms": ["Information Gain", "Decision Tree", "Classification"],
+    "use_cases": [
+      "Decision tree splitting",
+      "Feature importance",
+      "Data compression"
+    ]
+  },
+  {
+    "id": 15,
+    "name": "Gini Impurity",
+    "formula": "Gini = 1 - Σ pᵢ²",
+    "latex": "\\text{Gini} = 1 - \\sum_{i=1}^{n} p_i^2",
+    "category": "AI & Machine Learning",
+    "subcategory": "Decision Trees",
+    "description_en": "Measures probability of incorrectly classifying a randomly chosen element.",
+    "description_tr": "Rastgele seçilen bir elemanı yanlış sınıflandırma olasılığını ölçer.",
+    "variables": {
+      "Gini": "Gini impurity / Gini safsızlığı",
+      "pᵢ": "Probability of class i / i sınıfının olasılığı",
+      "n": "Number of classes / Sınıf sayısı"
+    },
+    "usage": "CART decision trees",
+    "usage_tr": "CART karar ağaçları",
+    "purpose": "Measure node purity in decision trees",
+    "purpose_tr": "Karar ağaçlarında düğüm saflığını ölçmek",
+    "related_terms": ["Decision Tree", "Classification", "CART"],
+    "use_cases": [
+      "Random Forest",
+      "Classification trees",
+      "Feature selection"
+    ]
+  },
+  {
+    "id": 16,
+    "name": "Big O Notation (Linear)",
+    "formula": "T(n) = O(n)",
+    "latex": "T(n) = O(n)",
+    "category": "Algorithms & Data Structures",
+    "subcategory": "Time Complexity",
+    "description_en": "Time complexity grows linearly with input size.",
+    "description_tr": "Zaman karmaşıklığı girdi boyutuyla doğrusal olarak artar.",
+    "variables": {
+      "T(n)": "Time as function of n / n'in fonksiyonu olarak zaman",
+      "n": "Input size / Girdi boyutu",
+      "O": "Big O notation / Büyük O notasyonu"
+    },
+    "usage": "Algorithm analysis",
+    "usage_tr": "Algoritma analizi",
+    "purpose": "Describe worst-case time complexity",
+    "purpose_tr": "En kötü durum zaman karmaşıklığını tanımlamak",
+    "related_terms": ["Algorithm", "Complexity", "Performance"],
+    "use_cases": [
+      "Linear search",
+      "Single loop iteration",
+      "Sequential processing"
+    ]
+  },
+  {
+    "id": 17,
+    "name": "Big O Notation (Logarithmic)",
+    "formula": "T(n) = O(log n)",
+    "latex": "T(n) = O(\\log n)",
+    "category": "Algorithms & Data Structures",
+    "subcategory": "Time Complexity",
+    "description_en": "Time complexity grows logarithmically, very efficient for large inputs.",
+    "description_tr": "Zaman karmaşıklığı logaritmik olarak artar, büyük girdiler için çok verimli.",
+    "variables": {
+      "T(n)": "Time as function of n / n'in fonksiyonu olarak zaman",
+      "n": "Input size / Girdi boyutu",
+      "log n": "Logarithm of n / n'in logaritması"
+    },
+    "usage": "Binary search, balanced trees",
+    "usage_tr": "İkili arama, dengeli ağaçlar",
+    "purpose": "Describe highly efficient algorithms",
+    "purpose_tr": "Son derece verimli algoritmaları tanımlamak",
+    "related_terms": ["Binary Search", "Tree", "Algorithm"],
+    "use_cases": [
+      "Binary search",
+      "Binary tree operations",
+      "Divide and conquer"
+    ]
+  },
+  {
+    "id": 18,
+    "name": "Bayes' Theorem",
+    "formula": "P(A|B) = P(B|A)P(A) / P(B)",
+    "latex": "P(A|B) = \\frac{P(B|A) \\times P(A)}{P(B)}",
+    "category": "AI & Machine Learning",
+    "subcategory": "Probability",
+    "description_en": "Calculates conditional probability based on prior knowledge.",
+    "description_tr": "Önceki bilgiye dayanarak koşullu olasılığı hesaplar.",
+    "variables": {
+      "P(A|B)": "Posterior probability / Sonsal olasılık",
+      "P(B|A)": "Likelihood / Olabilirlik",
+      "P(A)": "Prior probability / Önsel olasılık",
+      "P(B)": "Evidence / Kanıt"
+    },
+    "usage": "Naive Bayes classifier, probabilistic inference",
+    "usage_tr": "Naive Bayes sınıflandırıcı, olasılıksal çıkarım",
+    "purpose": "Update probability estimates with new evidence",
+    "purpose_tr": "Yeni kanıtlarla olasılık tahminlerini güncellemek",
+    "related_terms": ["Probability", "Naive Bayes", "Classification"],
+    "use_cases": [
+      "Spam filtering",
+      "Medical diagnosis",
+      "Text classification"
+    ]
+  },
+  {
+    "id": 19,
+    "name": "L1 Regularization (Lasso)",
+    "formula": "L₁ = λ Σ|wᵢ|",
+    "latex": "L_1 = \\lambda \\sum_{i=1}^{n} |w_i|",
+    "category": "AI & Machine Learning",
+    "subcategory": "Regularization",
+    "description_en": "Adds penalty equal to absolute value of weights to prevent overfitting.",
+    "description_tr": "Aşırı öğrenmeyi önlemek için ağırlıkların mutlak değerine eşit ceza ekler.",
+    "variables": {
+      "L₁": "L1 penalty / L1 cezası",
+      "λ": "Regularization strength / Düzenleme gücü",
+      "wᵢ": "Model weight i / Model ağırlığı i",
+      "|wᵢ|": "Absolute value / Mutlak değer"
+    },
+    "usage": "Feature selection, sparse models",
+    "usage_tr": "Özellik seçimi, seyrek modeller",
+    "purpose": "Prevent overfitting and perform feature selection",
+    "purpose_tr": "Aşırı öğrenmeyi önlemek ve özellik seçimi yapmak",
+    "related_terms": ["Regularization", "Overfitting", "Feature Selection"],
+    "use_cases": [
+      "Linear regression with many features",
+      "Feature selection",
+      "Sparse model creation"
+    ]
+  },
+  {
+    "id": 20,
+    "name": "L2 Regularization (Ridge)",
+    "formula": "L₂ = λ Σwᵢ²",
+    "latex": "L_2 = \\lambda \\sum_{i=1}^{n} w_i^2",
+    "category": "AI & Machine Learning",
+    "subcategory": "Regularization",
+    "description_en": "Adds penalty equal to square of weights to prevent overfitting.",
+    "description_tr": "Aşırı öğrenmeyi önlemek için ağırlıkların karesine eşit ceza ekler.",
+    "variables": {
+      "L₂": "L2 penalty / L2 cezası",
+      "λ": "Regularization strength / Düzenleme gücü",
+      "wᵢ": "Model weight i / Model ağırlığı i"
+    },
+    "usage": "Neural networks, regression models",
+    "usage_tr": "Sinir ağları, regresyon modelleri",
+    "purpose": "Prevent overfitting by penalizing large weights",
+    "purpose_tr": "Büyük ağırlıkları cezalandırarak aşırı öğrenmeyi önlemek",
+    "related_terms": ["Regularization", "Overfitting", "Weight Decay"],
+    "use_cases": [
+      "Ridge regression",
+      "Neural network training",
+      "Multicollinearity handling"
+    ]
+  },
+  {
+    "id": 21,
+    "name": "Attention Score",
+    "formula": "score(q,k) = q·k / √dₖ",
+    "latex": "\\text{score}(q,k) = \\frac{q \\cdot k}{\\sqrt{d_k}}",
+    "category": "AI & Machine Learning",
+    "subcategory": "Attention Mechanism",
+    "description_en": "Scaled dot-product attention used in Transformers.",
+    "description_tr": "Transformerlarda kullanılan ölçeklendirilmiş nokta-çarpım dikkat mekanizması.",
+    "variables": {
+      "q": "Query vector / Sorgu vektörü",
+      "k": "Key vector / Anahtar vektörü",
+      "dₖ": "Dimension of key / Anahtar boyutu",
+      "√dₖ": "Scaling factor / Ölçekleme faktörü"
+    },
+    "usage": "Transformer models, attention mechanisms",
+    "usage_tr": "Transformer modelleri, dikkat mekanizmaları",
+    "purpose": "Compute relevance between query and key",
+    "purpose_tr": "Sorgu ve anahtar arasındaki ilgiliyi hesaplamak",
+    "related_terms": ["Transformer", "Attention Mechanism", "BERT"],
+    "use_cases": [
+      "BERT, GPT models",
+      "Machine translation",
+      "Text understanding"
+    ]
+  },
+  {
+    "id": 22,
+    "name": "Confusion Matrix Components",
+    "formula": "Total = TP + TN + FP + FN",
+    "latex": "\\text{Total} = TP + TN + FP + FN",
+    "category": "AI & Machine Learning",
+    "subcategory": "Evaluation Metrics",
+    "description_en": "Components of confusion matrix for binary classification.",
+    "description_tr": "İkili sınıflandırma için karışıklık matrisi bileşenleri.",
+    "variables": {
+      "TP": "True Positive / Doğru Pozitif",
+      "TN": "True Negative / Doğru Negatif",
+      "FP": "False Positive (Type I Error) / Yanlış Pozitif (Tip I Hata)",
+      "FN": "False Negative (Type II Error) / Yanlış Negatif (Tip II Hata)"
+    },
+    "usage": "Classification evaluation",
+    "usage_tr": "Sınıflandırma değerlendirme",
+    "purpose": "Analyze types of prediction errors",
+    "purpose_tr": "Tahmin hata türlerini analiz etmek",
+    "related_terms": ["Classification", "Accuracy", "Precision"],
+    "use_cases": [
+      "Model evaluation",
+      "Error analysis",
+      "Performance reporting"
+    ]
+  },
+  {
+    "id": 23,
+    "name": "R-Squared (Coefficient of Determination)",
+    "formula": "R² = 1 - (SSres / SStot)",
+    "latex": "R^2 = 1 - \\frac{SS_{res}}{SS_{tot}}",
+    "category": "AI & Machine Learning",
+    "subcategory": "Evaluation Metrics",
+    "description_en": "Proportion of variance in dependent variable explained by independent variables.",
+    "description_tr": "Bağımlı değişkendeki varyansın bağımsız değişkenler tarafından açıklanan oranı.",
+    "variables": {
+      "R²": "Coefficient of determination / Belirleme katsayısı",
+      "SSres": "Residual sum of squares / Artık kareler toplamı",
+      "SStot": "Total sum of squares / Toplam kareler toplamı"
+    },
+    "usage": "Regression model evaluation",
+    "usage_tr": "Regresyon modeli değerlendirme",
+    "purpose": "Measure goodness of fit in regression",
+    "purpose_tr": "Regresyonda uyum iyiliğini ölçmek",
+    "related_terms": ["Regression", "Variance", "Model Evaluation"],
+    "use_cases": [
+      "Linear regression evaluation",
+      "Model comparison",
+      "Feature importance"
+    ]
+  },
+  {
+    "id": 24,
+    "name": "Learning Rate Decay",
+    "formula": "αₜ = α₀ / (1 + decay_rate × t)",
+    "latex": "\\alpha_t = \\frac{\\alpha_0}{1 + \\text{decay\\_rate} \\times t}",
+    "category": "AI & Machine Learning",
+    "subcategory": "Optimization",
+    "description_en": "Reduces learning rate over time to fine-tune model parameters.",
+    "description_tr": "Model parametrelerini ince ayarlamak için öğrenme oranını zamanla azaltır.",
+    "variables": {
+      "αₜ": "Learning rate at time t / t zamanındaki öğrenme oranı",
+      "α₀": "Initial learning rate / Başlangıç öğrenme oranı",
+      "decay_rate": "Decay coefficient / Azalma katsayısı",
+      "t": "Training iteration / Eğitim yinelemesi"
+    },
+    "usage": "Neural network training",
+    "usage_tr": "Sinir ağı eğitimi",
+    "purpose": "Improve convergence and fine-tune training",
+    "purpose_tr": "Yakınsamayı iyileştirmek ve eğitimi ince ayarlamak",
+    "related_terms": ["Learning Rate", "Optimization", "Training"],
+    "use_cases": [
+      "Deep learning training",
+      "SGD optimization",
+      "Fine-tuning models"
+    ]
+  },
+  {
+    "id": 25,
+    "name": "Dropout",
+    "formula": "p(keep) = 1 - dropout_rate",
+    "latex": "p(\\text{keep}) = 1 - \\text{dropout\\_rate}",
+    "category": "AI & Machine Learning",
+    "subcategory": "Regularization",
+    "description_en": "Randomly drops units during training to prevent overfitting.",
+    "description_tr": "Aşırı öğrenmeyi önlemek için eğitim sırasında birimleri rastgele düşürür.",
+    "variables": {
+      "p(keep)": "Probability of keeping neuron / Nöron tutma olasılığı",
+      "dropout_rate": "Probability of dropping / Düşürme olasılığı"
+    },
+    "usage": "Neural network regularization",
+    "usage_tr": "Sinir ağı düzenlenmesi",
+    "purpose": "Prevent overfitting by creating ensemble effect",
+    "purpose_tr": "Topluluk etkisi yaratarak aşırı öğrenmeyi önlemek",
+    "related_terms": ["Regularization", "Neural Network", "Overfitting"],
+    "use_cases": [
+      "Deep neural networks",
+      "Computer vision models",
+      "NLP models"
+    ]
+  }
+]
